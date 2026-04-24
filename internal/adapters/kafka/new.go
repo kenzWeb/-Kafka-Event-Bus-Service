@@ -12,6 +12,7 @@ func NewBus(cfg config.Kafka) (*Bus, error) {
 	opts := []kgo.Opt{
 		kgo.SeedBrokers(split(cfg.Brokers)...),
 		kgo.ClientID(cfg.ClientID),
+		kgo.AllowAutoTopicCreation(),
 		kgo.ConsumerGroup(cfg.GroupID),
 		kgo.ConsumeTopics(cfg.IngressTopic),
 	}
